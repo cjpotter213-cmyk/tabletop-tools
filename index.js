@@ -60,6 +60,9 @@ function doesStrikeCrit(attack, ac) {
  */
 function heal(maxHp, currentHp, healAmount) {
   // TODO
+  currentHp += healAmount;
+  if (currentHp > maxHp) return maxHp;
+  return currentHp;
 }
 
 /**
