@@ -154,6 +154,17 @@ function getRemainingHp(maxHp, currentHp, damage) {
  */
 function canSee(light, vision) {
   // TODO
+  if (light === "bright") {
+    return true;
+  }
+  if (light === "dim") {
+    return vision === "low-light" || vision === "dark";
+  }
+  if (light === "dark") {
+    return vision === "dark";
+  } else {
+    return false;
+  }
 }
 
 /**
