@@ -134,6 +134,14 @@ function getCoverBonus(behindObstacle, takingCover) {
  */
 function getRemainingHp(maxHp, currentHp, damage) {
   // TODO
+  const hitPoints = currentHp - damage;
+  if (damage >= 2 * maxHp) {
+    return -1;
+  } else if (hitPoints < 0) {
+    return 0;
+  } else {
+    return hitPoints;
+  }
 }
 
 /**
