@@ -7,6 +7,7 @@
  */
 function canCastSpell(isSpellPrepared, hasScroll) {
   // TODO
+  return isSpellPrepared || hasScroll;
 }
 
 /**
@@ -18,6 +19,7 @@ function canCastSpell(isSpellPrepared, hasScroll) {
  */
 function isHidden(hiding, aware) {
   // TODO
+  return hiding || !aware;
 }
 
 /**
@@ -29,6 +31,7 @@ function isHidden(hiding, aware) {
  */
 function doesStrikeHit(attack, ac) {
   // TODO
+  return attack >= ac;
 }
 
 /**
@@ -40,6 +43,11 @@ function doesStrikeHit(attack, ac) {
  */
 function doesStrikeCrit(attack, ac) {
   // TODO
+  if (attack >= 10 + ac) {
+    return true;
+  } else {
+    return false;
+  }
 }
 
 /**
@@ -52,6 +60,9 @@ function doesStrikeCrit(attack, ac) {
  */
 function heal(maxHp, currentHp, healAmount) {
   // TODO
+  currentHp += healAmount;
+  if (currentHp > maxHp) return maxHp;
+  return currentHp;
 }
 
 /**
@@ -72,8 +83,20 @@ function heal(maxHp, currentHp, healAmount) {
  */
 function getProficiencyBonus(level, rank) {
   // TODO
+  if (rank === "untrained") {
+    return level + 0;
+  } else if (rank === "trained") {
+    return level + 2;
+  } else if (rank === "expert") {
+    return level + 4;
+  } else if (rank === "master") {
+    return level + 6;
+  } else if (rank === "legendary") {
+    return level + 8;
+  } else {
+    return null;
+  }
 }
-
 /**
  * A creature can get a bonus to its armor class (AC) by taking cover.
  * If the creature is behind an obstacle, it gets a +2 bonus to its AC,
@@ -86,6 +109,15 @@ function getProficiencyBonus(level, rank) {
  */
 function getCoverBonus(behindObstacle, takingCover) {
   // TODO
+  if (behindObstacle) {
+    if (takingCover) {
+      return 4;
+    } else {
+      return 2;
+    }
+  } else {
+    return 0;
+  }
 }
 
 /**
@@ -102,6 +134,14 @@ function getCoverBonus(behindObstacle, takingCover) {
  */
 function getRemainingHp(maxHp, currentHp, damage) {
   // TODO
+  const hitPoints = currentHp - damage;
+  if (damage >= 2 * maxHp) {
+    return -1;
+  } else if (hitPoints < 0) {
+    return 0;
+  } else {
+    return hitPoints;
+  }
 }
 
 /**
@@ -114,6 +154,17 @@ function getRemainingHp(maxHp, currentHp, damage) {
  */
 function canSee(light, vision) {
   // TODO
+  if (light === "bright") {
+    return true;
+  }
+  if (light === "dim") {
+    return vision === "low-light" || vision === "dark";
+  }
+  if (light === "dark") {
+    return vision === "dark";
+  } else {
+    return false;
+  }
 }
 
 /**
@@ -128,4 +179,11 @@ function canSee(light, vision) {
  */
 function getStrikeDamage(attack, ac, damage) {
   // TODO
+  if (attack >= 10 + ac) {
+    return 2 * damage;
+  } else if (attack >= ac) {
+    return damage;
+  } else {
+    return 0;
+  }
 }
