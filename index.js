@@ -179,4 +179,11 @@ function canSee(light, vision) {
  */
 function getStrikeDamage(attack, ac, damage) {
   // TODO
+  if (attack >= 10 + ac) {
+    return 2 * damage;
+  } else if (attack >= ac) {
+    return damage;
+  } else {
+    return 0;
+  }
 }
